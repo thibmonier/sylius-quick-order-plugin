@@ -40,7 +40,7 @@ final class TmonierSyliusQuickOrderExtension extends Extension implements Prepen
         // (e.g. allow_guests: '%env(bool:...)%'), which the boolean nodes reject at this stage.
         /** @var array{rate_limit: array{enabled: bool, per_ip: int, interval: string, cache_pool: string}} $config */
         $config = $this->processConfiguration(new Configuration(), array_map(
-            static fn (array $config): array => isset($config['rate_limit']) ? ['rate_limit' => $config['rate_limit']] : [],
+            static fn (mixed $config): array => array_filter(array_intersect_key((array) $config, ['rate_limit' => true]), static fn (mixed $value): bool => null !== $value),
             $container->getExtensionConfig($this->getAlias()),
         ));
 
