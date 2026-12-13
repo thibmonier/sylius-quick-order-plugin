@@ -11,8 +11,10 @@ sylius_fixtures:
     suites:
         default:
             fixtures:
+                # After the demo orders: Sylius's "order" fixture picks random variants and throws on
+                # QO-TEE-XL-RED, which this catalog leaves without price on purpose.
                 tmonier_quick_order_demo_catalog:
-                    priority: -100
+                    priority: -130
                 tmonier_quick_order_demo_buyer:
                     name: shop_user
                     priority: -110
