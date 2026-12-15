@@ -125,7 +125,7 @@ final class MatrixOrderComponent
     public function restoreFallbackResult(): void
     {
         $session = $this->requestStack?->getMainRequest()?->hasSession() ? $this->requestStack->getMainRequest()->getSession() : null;
-        $key = self::SESSION_RESULT_KEY . (string) (\is_scalar($id = $this->product?->getId()) ? $id : '');
+        $key = self::SESSION_RESULT_KEY . (\is_scalar($id = $this->product?->getId()) ? $id : '');
         $stored = $session?->get($key);
         if (\is_array($stored) && \is_array($stored['result'] ?? null) && \is_array($stored['quantities'] ?? null)) {
             $session->remove($key);

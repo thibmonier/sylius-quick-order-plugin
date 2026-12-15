@@ -44,7 +44,7 @@ final class MatrixAddAction extends AbstractController
         $channel = $this->channelContext->getChannel();
         if (!$product instanceof ProductInterface || !$product->isEnabled() ||
             !$channel instanceof ChannelInterface || !$product->hasChannel($channel) ||
-            true !== $this->matrixActivationChecker->isMatrixProduct($product)) {
+            !$this->matrixActivationChecker->isMatrixProduct($product)) {
             throw new NotFoundHttpException('Product not found.');
         }
         $productPage = $this->generateUrl('sylius_shop_product_show', ['slug' => $product->getSlug()]) . '#tmonier-quick-order-matrix';

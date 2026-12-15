@@ -112,6 +112,10 @@ jobs:
                 run: vendor/bin/ecs check
 
             -
+                name: Check Rector
+                run: vendor/bin/rector process --dry-run --no-progress-bar
+
+            -
                 name: Run unit tests
                 run: vendor/bin/phpunit --colors=always --testsuite=unit
 
