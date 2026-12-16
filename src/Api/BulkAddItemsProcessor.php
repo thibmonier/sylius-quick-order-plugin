@@ -36,8 +36,8 @@ final readonly class BulkAddItemsProcessor implements ProcessorInterface
         private string $defaultMode,
         private int $maxLines,
         private int $maxTotalQuantity = 20000,
-        private readonly ?RateLimiterFactoryInterface $ipLimiter = null,
-        private readonly ?RequestStack $requestStack = null,
+        private ?RateLimiterFactoryInterface $ipLimiter = null,
+        private ?RequestStack $requestStack = null,
     ) {
     }
 
