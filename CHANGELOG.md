@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+## 1.4.0 (2026-12-17)
+
+- Refactor: `QuickOrderController` is split into focused classes. The routes (names, paths, methods) are unchanged, but
+  the controller services behind them changed. `QuickOrderController` (`tmonier_quick_order.controller.shop`) keeps the
+  index, preview, add and result actions and no longer has `templateAction`, `reportAction`, `reorderAction` and
+  `matrixAddAction`, which moved to `QuickOrderCsvController` (`tmonier_quick_order.controller.shop.csv`, template and
+  report), `ReorderAction` (`tmonier_quick_order.controller.shop.reorder`) and `MatrixAddAction`
+  (`tmonier_quick_order.controller.shop.matrix_add`). The session handling moved to `QuickOrderSessionStorage`
+  (`tmonier_quick_order.session_storage`). An app that overrides a route or decorates `tmonier_quick_order.controller.shop`
+  to reach one of these actions must point to the new service.
+- Internal modernisation with Rector, no behaviour change.
+
 ## 1.3.0 (2026-10-21)
 
 - Fix: the rate limiter is typed `RateLimiterFactoryInterface` instead of the concrete `RateLimiterFactory`, which Symfony 8
